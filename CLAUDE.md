@@ -406,6 +406,14 @@ data supports.
 
 ## Deployment notes
 
+- **`vercel.json` pins the functions to São Paulo (`gru1`), and that is
+  load-bearing.** Notícias Agrícolas answers **403 to functions in `iad1`**,
+  Vercel's default region. Measured 01/01/2027: same code, `iad1` got the 403
+  and `gru1` got every table. The failure is quiet: the API stays 200 and only
+  the CEPEA rows survive, so futures, physical and export prices just vanish.
+  `verificar` checks the region, and `getCotacoes()` logs the error. If the
+  sections disappear again, read the function logs first: the site may have
+  started refusing `gru1` too.
 - `api/*.js` are Vercel functions: `export default async function handler(req, res)`,
   params off `req.query`, 400 on a missing param, 502 on upstream failure. Keep
   them thin. Cache windows follow how fast the data moves: `cotacoes`, `detalhe`,
