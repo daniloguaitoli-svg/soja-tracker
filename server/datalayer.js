@@ -136,7 +136,11 @@ export async function getCotacoes() {
   let na = null;
   try {
     na = await lerNoticiasAgricolas();
-  } catch {
+  } catch (e) {
+    // Sem esta fonte somem futuros, físico e exportação, e a resposta continua
+    // 200. O log é o único lugar onde a causa aparece. `cause` traz o código de
+    // rede (ECONNRESET, timeout), que a mensagem "fetch failed" esconde.
+    console.error("Notícias Agrícolas falhou:", e.message, e.cause?.code || e.cause?.message || "");
     na = null;
   }
 

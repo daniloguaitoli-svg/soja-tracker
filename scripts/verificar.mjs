@@ -100,5 +100,12 @@ for (const [nome, valorServidor] of Object.entries({
   }
 }
 
+// A Notícias Agrícolas responde 403 às funções em iad1 (o padrão da Vercel) e
+// atende as de gru1. Sem a região, o deploy passa e a API segue em 200, só que
+// sem futuros, físico e exportação.
+console.log("\nregião da Vercel");
+const vercel = JSON.parse(await ler("vercel.json"));
+conferir(vercel.regions?.join() === "gru1", "vercel.json roda as funções só em gru1 (São Paulo)");
+
 console.log(falhas === 0 ? "\ntudo certo\n" : `\n${falhas} verificação(ões) falharam\n`);
 process.exit(falhas === 0 ? 0 : 1);
